@@ -1,5 +1,4 @@
-
-/* === GLOBAL RESET (Slide 23) === */
+/* === GLOBAL RESET === */
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -50,8 +49,8 @@ nav {
   background: #1a3a5c;
   padding: 0.8rem 1.5rem;
   display: flex;
-  justify-content: space-between;
-  align-items: center;
+  flex-direction: column;
+  gap: 0.6rem;
   position: sticky;
   top: 0;
   z-index: 100;
@@ -63,11 +62,19 @@ nav {
   font-size: 1.1rem;
 }
 
-/* Mobile: hide nav links  */
+@media (min-width: 768px) {
+  nav {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
 .nav-links {
-  display: none;
+  display: flex;
+  flex-wrap: wrap;
   list-style: none;
-  gap: 1.5rem;
+  gap: 1rem;
   margin: 0;
   padding: 0;
 }
@@ -88,10 +95,10 @@ nav {
   color: white;
 }
 
-/* Tablet and up: show nav links  */
 @media (min-width: 768px) {
   .nav-links {
-    display: flex;
+    flex-wrap: nowrap;
+    gap: 1.5rem;
   }
 }
 
